@@ -1,0 +1,5 @@
+import Link from "next/link";
+
+export default function DeliveryPage() {
+  return <div className="container"><div className="form-shell" style={{width:"min(680px, 100%)"}}><p className="eyebrow">The practical details</p><h1>Delivery, made simple.</h1><p>We deliver throughout India. Your order ships to the address you provide at checkout.</p><div className="checkout-panel"><h2>Delivery charges</h2><p>Delivery is free on orders of ₹1,999 or more. Orders below that amount have a ₹99 delivery fee.</p></div><div className="checkout-panel"><h2>Payment</h2><p>SHOPSEE accepts Cash on Delivery only. Pay the delivery partner in cash when your order arrives. No online payment is collected.</p></div><div className="checkout-panel"><h2>Need a hand?</h2><p>Questions about an order? <a href="mailto:hello@shopsee.com" style={{color:"var(--green)",fontWeight:700}}>Get in touch</a> and include your order reference so we can help.</p></div><Link className="button-outline" href="/products">Back to shopping</Link></div></div>;
+}
