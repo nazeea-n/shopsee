@@ -52,7 +52,7 @@ export const ProductCard = memo(function ProductCard({ product, priority = false
         <Link href={`/products/${product.slug}`} aria-label={`View ${product.name}`}>
           {product.image && <Image src={product.image} alt={product.name} fill priority={priority} sizes="(max-width: 640px) 48vw, (max-width: 1024px) 30vw, 22vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />}
         </Link>
-        <span className="discount-tag">{product.stock > 0 ? `${discountPercent(product.price, product.originalPrice)}% off` : "Out of stock"}</span>
+        {(product.stock < 1 || discountPercent(product.price, product.originalPrice) > 0) && <span className="discount-tag">{product.stock > 0 ? `${discountPercent(product.price, product.originalPrice)}% off` : "Out of stock"}</span>}
         <button type="button" className={`icon-button wishlist-toggle ${saved ? "is-saved" : ""}`} disabled={wishlistPending} aria-pressed={saved} onClick={() => void toggleSaved()} aria-label={saved ? "Remove from wishlist" : "Add to wishlist"}>
           <Heart size={18} fill={saved ? "currentColor" : "none"} />
         </button>
@@ -68,7 +68,7 @@ export const ProductCard = memo(function ProductCard({ product, priority = false
           {product.stock < 1
             ? <button type="button" className="button-primary button-small" disabled>Out of stock</button>
             : needsOptions
-              ? <Link className="button-primary button-small" href={`/products/${product.slug}`} aria-label={`Add ${product.name} to cart after selecting required options`}>Add to cart</Link>
+              ? <Link className="button-primary button-small" href={`/products/${product.slug}`} aria-label={`Choose options for ${product.name}`}>Choose options</Link>
               : <button type="button" className="button-primary button-small" disabled={cartPending} onClick={() => void add()}>{cartPending ? "Adding…" : "Add to cart"}</button>}
         </div>
       </div>

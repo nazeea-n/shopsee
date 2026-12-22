@@ -5,7 +5,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
-import { getAuthErrorMessage } from "@/lib/auth-errors";
+import { getAuthErrorMessage, isInvalidRefreshTokenError } from "@/lib/auth-errors";
 import { safeReturnPath } from "@/lib/utils";
 
 export default function LoginPage() {
@@ -38,6 +38,20 @@ export default function LoginPage() {
       else setAuthReady(true);
     }).catch((cause: unknown) => {
       if (!active) return;
+      if (isInvalidRefreshTokenError(cause)) {
+        void createClient().auth.signOut({ scope: "local" }).then(({ error: signOutError }) => {
+          if (signOutError) {
+            console.error("Could not clear an invalid SHOPSEE browser session:", signOutError.message);
+            setError("Your saved sign-in session could not be cleared. Please clear this site's browser data and try again.");
+          }
+          setAuthReady(true);
+        }).catch((signOutCause: unknown) => {
+          console.error("Could not clear an invalid SHOPSEE browser session.", signOutCause);
+          setError("Your saved sign-in session could not be cleared. Please clear this site's browser data and try again.");
+          setAuthReady(true);
+        });
+        return;
+      }
       setError(getAuthErrorMessage(cause, "sign-in"));
       setAuthReady(true);
     });
@@ -78,7 +92,7 @@ export default function LoginPage() {
         <div className="password-field">
           <input id="password" type={showPassword ? "text" : "password"} autoComplete="current-password" minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} />
           <button type="button" className="password-toggle" aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} onClick={() => setShowPassword((visible) => !visible)}>
-            {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+            {showPassword ? <Eye size={18} aria-hidden="true" /> : <EyeOff size={18} aria-hidden="true" />}
           </button>
         </div>
       </div>

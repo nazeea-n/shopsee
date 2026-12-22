@@ -1,5 +1,17 @@
 type AuthOperation = "sign-in" | "sign-up";
 
+export function isInvalidRefreshTokenError(error: unknown) {
+  const message = error instanceof Error ? error.message : "";
+  const code = error && typeof error === "object" && "code" in error && typeof error.code === "string"
+    ? error.code.toLowerCase()
+    : "";
+  const normalizedMessage = message.toLowerCase();
+
+  return ["refresh_token_not_found", "refresh_token_already_used", "session_expired"].includes(code)
+    || normalizedMessage.includes("invalid refresh token")
+    || /refresh token.*(not found|missing|expired|already used)/i.test(message);
+}
+
 export function getAuthErrorMessage(error: unknown, operation: AuthOperation) {
   const message = error instanceof Error ? error.message : "";
   const code = error && typeof error === "object" && "code" in error && typeof error.code === "string"

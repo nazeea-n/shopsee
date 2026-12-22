@@ -41,7 +41,7 @@ export default function HomeContent() {
       </div>
     </section>
 
-    <section className="section container">
+    <section className="section container" id="categories">
       <div className="section-heading"><div><p className="eyebrow">A little bit of everything</p><h2>Shop by category</h2><p>Good finds for every part of your day.</p></div><Link className="text-link" href="/products">Browse all <ArrowRight size={15} /></Link></div>
       <div className="category-grid" aria-busy={!catalogReady}>{catalogReady ? categoryTiles.map((category) => <Link className="category-tile" href={`/products?category=${encodeURIComponent(category.name)}`} key={category.name}><div className="category-image">{category.image && <Image src={category.image} alt={category.name} fill sizes="(max-width: 700px) 24vw, 14vw" />}</div><strong>{category.name}</strong></Link>) : <CategoryGridSkeleton />}</div>
     </section>

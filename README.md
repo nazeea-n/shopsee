@@ -37,6 +37,8 @@ npm run dev
 
 Visit `http://localhost:3000`. When Supabase credentials are blank, the storefront explicitly labels and displays a 52-product local demo catalogue. When credentials are set, it uses only Supabase and shows an explicit error or empty-catalogue message rather than silently falling back to demo data. Account, admin, and order features require the configured project.
 
+If Supabase rejects an expired or stale refresh token, SHOPSEE clears that local session and returns to sign-in; sign in again to continue. Other authentication or network errors are not treated as an invalid session.
+
 Useful checks:
 
 ```powershell

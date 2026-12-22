@@ -60,6 +60,7 @@ export default function AccountPage() {
     setOrderReference(params.get("order") ?? "");
     const requestedTab = params.get("tab");
     if (requestedTab === "orders" || requestedTab === "addresses" || requestedTab === "profile") setTab(requestedTab);
+    if (params.get("order")) setTab("orders");
     void loadAccount().catch((cause: unknown) => {
       setError(cause instanceof Error ? cause.message : "Could not load your account.");
       setLoading(false);

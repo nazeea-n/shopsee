@@ -53,6 +53,12 @@ export function Header() {
   }, [pathname, updateActiveLocation]);
 
   useEffect(() => {
+    const focusSearch = () => searchInputRef.current?.focus({ preventScroll: true });
+    window.addEventListener("shopsee:focus-search", focusSearch);
+    return () => window.removeEventListener("shopsee:focus-search", focusSearch);
+  }, []);
+
+  useEffect(() => {
     if (!isSupabaseConfigured()) return;
     const supabase = createClient();
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -171,6 +177,7 @@ export function Header() {
             <button className="search-submit" type="submit" aria-label="Search" title="Search"><Search size={17} aria-hidden="true" /><span className="sr-only">Search</span></button>
           </form>
           <div className="header-actions">
+            <a href="/account?tab=profile" className="header-link mobile-profile" aria-label="My profile"><UserRound size={20} aria-hidden="true" /></a>
             {signedIn && <div className="account-dropdown" ref={accountMenuRef}>
               <button ref={accountMenuButtonRef} type="button" className={`header-link account-dropdown-trigger ${routeIsActive("/account") ? "is-active" : ""}`} aria-label="Account options" aria-expanded={accountMenuOpen} aria-controls={accountMenuOpen ? "shopsee-account-menu" : undefined} onClick={() => setAccountMenuOpen((open) => !open)}><UserRound size={20} aria-hidden="true" /><span>Account</span></button>
               {accountMenuOpen && <nav className="account-dropdown-panel" id="shopsee-account-menu" aria-label="Account options">
@@ -199,7 +206,7 @@ export function Header() {
         {menuOpen && <>
           <button type="button" className="navigation-backdrop" aria-label="Close navigation menu" onClick={closeMenu} />
           <aside ref={drawerRef} className="navigation-drawer" id="shopsee-navigation-drawer" role="dialog" aria-modal="true" aria-label="SHOPSEE navigation">
-            <div className="drawer-heading"><strong>SHOPSEE menu</strong><button ref={closeButtonRef} type="button" className="icon-button" aria-label="Close menu" onClick={closeMenu}><X size={19} /></button></div>
+            <div className="drawer-heading"><strong>Menu</strong><button ref={closeButtonRef} type="button" className="icon-button" aria-label="Close menu" onClick={closeMenu}><X size={19} /></button></div>
             <nav className="drawer-links" aria-label="Store navigation">
               <Link href="/" className={routeIsActive("/") ? "is-active" : ""} aria-current={routeIsActive("/") ? "page" : undefined} onClick={() => { trackNavigation("/"); closeMenu(); }}><Home size={17} />Home</Link>
               <Link href="/products" className={shopAllActive ? "is-active" : ""} aria-current={shopAllActive ? "page" : undefined} onClick={() => { trackNavigation("/products"); closeMenu(); }}><PackageSearch size={17} />Shop all</Link>

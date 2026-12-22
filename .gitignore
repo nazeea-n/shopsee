@@ -10,3 +10,5 @@ yarn-debug.log*
 pnpm-debug.log*
 *.tsbuildinfo
 .DS_Store
+
+SHOPSEE-COMPLETE.zip
